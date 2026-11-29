@@ -1,0 +1,70 @@
+# Aula 13 - Stack do Radar ENEM para a "Operacao Blindagem & War Room".
+#
+# Aplica o estado-alvo de seguranca de rede herdado da Aula 12 (Exposicao Minima):
+#   - radar-front (bridge publica): SOMENTE a app publica porta no host (5000).
+#   - radar-back  (internal: true): banco e cache SEM porta no host (corrige 5432/6379 expostos).
+#
+# Segredos entram por env_file (.env NAO versionado), nunca escritos no compose/codigo.
+#
+#   docker compose up -d --build       # sobe a stack
+#   docker compose ps                  # confere status/portas
+#   docker compose logs -f radar       # acompanha logs
+#   docker compose down                # derruba (use -v para apagar os volumes)
+#
+# ⚠️ Credenciais de laboratorio apenas. Em producao, use um cofre de segredos.
+
+name: radar-war-room
+
+networks:
+  radar-front:
+    driver: bridge
+  radar-back:
+    driver: bridge
+    internal: true          # rede privada: isola banco e cache (sem gateway para fora)
+
+volumes:
+  radar-db-dados:
+    name: radar13-db-dados
+
+services:
+  # APLICACAO (unico servico com porta publicada). Representa a camada publica.
+  radar:
+    build: ./app
+    image: radar-enem:v4
+    container_name: radar-enem
+    env_file:
+      - .env                # segredos/config em runtime; .env NAO vai para o Git
+    environment:
+      AMBIENTE: ${AMBIENTE:-producao}
+      VERSAO: ${VERSAO:-v4}
+      REGIAO: ${REGIAO:-Brasil}
+    ports:
+      - "5000:5000"         # unica porta exposta ao host
+    networks: [radar-front, radar-back]
+    depends_on: [db, cache]
+    restart: unless-stopped
+
+  # BANCO - isolado na rede interna. SEM "ports:" => inacessivel a partir do host.
+  db:
+    image: postgres:16-alpine
+    container_name: radar-db
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-radar}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-troque_no_env_local}
+      POSTGRES_DB: ${POSTGRES_DB:-radar}
+    volumes:
+      - radar-db-dados:/var/lib/postgresql/data
+    networks: [radar-back]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-radar} -d ${POSTGRES_DB:-radar}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  # CACHE - isolado na rede interna. SEM "ports:" => inacessivel a partir do host.
+  cache:
+    image: redis:7-alpine
+    container_name: radar-cache
+    networks: [radar-back]
+    restart: unless-stopped

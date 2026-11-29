@@ -1,0 +1,34 @@
+{
+  "comentario": "Aula 13 - Desafio 1.3 (Item 4). Regra de Deny Explicito do Radar ENEM.",
+  "objetivo": "Mesmo com permissao ampla no projeto, NENHUM desenvolvedor pode apagar o banco de dados nem o armazenamento da camada 'processed'.",
+  "principio": "O Deny explicito sempre vence o Allow (menor privilegio).",
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "NegarDestruicaoBancoRadarEnem",
+      "Effect": "Deny",
+      "Action": [
+        "rds:DeleteDBInstance",
+        "rds:DeleteDBCluster",
+        "rds:ModifyDBInstance",
+        "dynamodb:DeleteTable"
+      ],
+      "Resource": [
+        "arn:aws:rds:*:*:db:radar-enem-*",
+        "arn:aws:rds:*:*:cluster:radar-enem-*"
+      ]
+    },
+    {
+      "Sid": "NegarDestruicaoCamadaProcessed",
+      "Effect": "Deny",
+      "Action": [
+        "s3:DeleteBucket",
+        "s3:DeleteObject"
+      ],
+      "Resource": [
+        "arn:aws:s3:::radar-enem-processed",
+        "arn:aws:s3:::radar-enem-processed/*"
+      ]
+    }
+  ]
+}

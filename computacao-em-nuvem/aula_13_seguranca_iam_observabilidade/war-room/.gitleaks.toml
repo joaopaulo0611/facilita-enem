@@ -1,0 +1,38 @@
+# Aula 13 - configuracao do gitleaks para o Radar ENEM (Desafio 1.1 - Item 3).
+#
+# Estende as regras padrao do gitleaks e adiciona uma regra propria para o padrao
+# AWS usado na "Prova de Fogo" (AWS_SECRET=AKIA...), garantindo o bloqueio no commit.
+#
+# Uso:
+#   gitleaks detect  --config .gitleaks.toml --source . --verbose   # varre o historico
+#   gitleaks protect --config .gitleaks.toml --staged  --verbose    # barra o commit (pre-commit)
+
+title = "Radar ENEM - gitleaks"
+
+# Carrega o catalogo de regras padrao do gitleaks (AWS, tokens, chaves privadas, etc.).
+[extend]
+useDefault = true
+
+# Regra extra: chave de acesso AWS (AKIA/ASIA + 16 chars), cobre a chave ficticia da Prova de Fogo.
+[[rules]]
+id = "radar-aws-access-key"
+description = "AWS Access Key ID (inclui a chave ficticia da Prova de Fogo)"
+regex = '''(A3T[A-Z0-9]|AKIA|ASIA|AGPA|AIDA|AROA|AIPA|ANPA|ANVA)[A-Z0-9]{16}'''
+keywords = ["AKIA", "ASIA", "AWS_SECRET"]
+
+[allowlist]
+description = "Arquivos de exemplo e documentacao que NAO contem segredos reais"
+# .env.example so tem nomes de chaves; docs citam padroes para fins didaticos.
+# O script da Prova de Fogo (03_prova_de_fogo.sh) contem a chave AWS FICTICIA de
+# exemplo (AKIAIOSFODNN7EXAMPLE) de proposito. Ela NAO e um segredo real, entao a
+# varredura do historico ignora ESSE arquivo pelo caminho (allowlist por path).
+# A regra radar-aws-access-key continua ativa em todo o resto: no teste real a
+# chave entra num arquivo novo em stage (teste_vazamento.txt), que NAO esta nesta
+# allowlist, logo o pre-commit segue bloqueando o commit como esperado.
+paths = [
+  '''\.env\.example$''',
+  '''(^|/)README\.md$''',
+  '''(^|/)RELATORIO\.md$''',
+  '''(^|/)docs/''',
+  '''(^|/)scripts/03_prova_de_fogo\.sh$''',
+]
