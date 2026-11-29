@@ -1,0 +1,3 @@
+# Material das aulas de Computação em Nuvem (laboratórios Docker/segurança).
+# Não faz parte do build do front-end no Vercel — ignorado para não ir no deploy.
+computacao-em-nuvem/

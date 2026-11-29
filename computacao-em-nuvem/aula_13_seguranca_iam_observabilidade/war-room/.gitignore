@@ -1,0 +1,13 @@
+# Aula 13 - nunca versionar segredos nem artefatos locais.
+.env
+*.env
+!.env.example
+
+# Evidencias geradas localmente (prints/.txt): versione so o que o grupo escolher.
+evidencias/*.txt
+
+# Artefatos temporarios do Red Team (Desafio 1.1)
+teste_vazamento.txt
+
+__pycache__/
+*.pyc

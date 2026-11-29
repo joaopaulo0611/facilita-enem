@@ -24,3 +24,9 @@ data/inscricoes/*
 
 # Material de apoio local (aulas, enunciados, rascunhos): não versionado
 contexto/
+
+# Segredos: nunca versionar o .env (vale também para os laboratórios em
+# computacao-em-nuvem/). Só o .env.example, que tem apenas os nomes das chaves.
+.env
+*.env
+!.env.example

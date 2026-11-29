@@ -1,0 +1,68 @@
+===== docker network inspect radar-enem-network_backend-net =====
+[
+    {
+        "Name": "radar-enem-network_backend-net",
+        "Id": "bd819890b808097612481869747495f6c5be7bd5e5b2b758cad5c6f4a7d35c7d",
+        "Created": "2026-11-05T21:32:51.271380765Z",
+        "Scope": "local",
+        "Driver": "bridge",
+        "EnableIPv4": true,
+        "EnableIPv6": false,
+        "IPAM": {
+            "Driver": "default",
+            "Options": null,
+            "Config": [
+                {
+                    "Subnet": "172.20.20.0/24",
+                    "Gateway": "172.20.20.1"
+                }
+            ]
+        },
+        "Internal": true,
+        "Attachable": false,
+        "Ingress": false,
+        "ConfigFrom": {
+            "Network": ""
+        },
+        "ConfigOnly": false,
+        "Options": {},
+        "Labels": {
+            "com.docker.compose.config-hash": "dea8b117ff3718a5708a4a145a981d334586bc90ab74e1c9fabb427f31e4e6ab",
+            "com.docker.compose.network": "backend-net",
+            "com.docker.compose.project": "radar-enem-network",
+            "com.docker.compose.version": "5.6.1"
+        },
+        "Containers": {
+            "cea97850f3b92b38a5e7b066d0c0288f888c97c6e05c1a403df41e6ca67a7eca": {
+                "Name": "radar-db",
+                "EndpointID": "147bf0555c2f381175d508c9bff81181cf3bce52f186e74ba6cf3a5d3ded7a10",
+                "MacAddress": "c2:7f:59:cd:4d:26",
+                "IPv4Address": "172.20.20.50/24",
+                "IPv6Address": ""
+            },
+            "ecdaeff296c68e4819cdb4815a77ae9e331d4d0110fb0be24f60cc7b44542dc1": {
+                "Name": "radar-backend",
+                "EndpointID": "9935d3a62c2692ed5f73fea8c524a8c9dfe8831448b06d593fdddf492d86c137",
+                "MacAddress": "56:4f:38:f3:5e:66",
+                "IPv4Address": "172.20.20.20/24",
+                "IPv6Address": ""
+            }
+        },
+        "Status": {
+            "IPAM": {
+                "Subnets": {
+                    "172.20.20.0/24": {
+                        "IPsInUse": 5,
+                        "DynamicIPsAvailable": 251
+                    }
+                }
+            }
+        }
+    }
+]
+
+===== Resumo (CIDR / Internal / Containers e IPs) =====
+Subnet: 172.20.20.0/24 | Internal: true
+radar-db -> 172.20.20.50/24
+radar-backend -> 172.20.20.20/24
+

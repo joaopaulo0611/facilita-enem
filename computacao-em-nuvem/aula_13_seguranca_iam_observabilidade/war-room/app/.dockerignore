@@ -1,0 +1,5 @@
+# Evita que segredos/artefatos entrem nas camadas da imagem (Item 2 - auditoria de camadas).
+.env
+*.env
+__pycache__/
+*.pyc

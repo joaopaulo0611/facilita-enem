@@ -19,6 +19,8 @@ services:
         - facilita-backend/**
         - data/gold/**
         - data/inscricoes/**
+      ignoredPaths:
+        - computacao-em-nuvem/**
     envVars:
       # Mesma versão usada nos testes locais.
       - key: PYTHON_VERSION
