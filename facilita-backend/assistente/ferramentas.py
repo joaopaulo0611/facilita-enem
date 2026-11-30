@@ -126,7 +126,7 @@ def como_interpretar_percentil(resultado: dict | None) -> Resposta:
     media = (resultado or {}).get("media_geral") or {}
     if media:
         p = round(media.get("percentil", 0))
-        base += f"\n\nNo seu caso, a média geral está no **percentil {p}** — à frente de {p}% dos participantes."
+        base += f"\n\nNo seu caso, a média geral está no **percentil {p}**, ou seja, à frente de {p}% dos participantes."
         return Resposta(
             Tipo.DADO,
             base,

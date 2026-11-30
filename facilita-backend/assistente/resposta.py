@@ -12,7 +12,7 @@ from enum import Enum
 
 
 class Tipo(str, Enum):
-    """Natureza da resposta — diferencia conceito de número e marca ausência de dado/erro."""
+    """Natureza da resposta: diferencia conceito de número e marca ausência de dado/erro."""
     DADO = "dado"              # número real vindo de uma ferramenta/serviço oficial
     CONCEITO = "conceito"      # explicação conceitual (glossário/metodologia), sem número calculado
     SEM_DADOS = "sem_dados"    # não há dado suficiente para responder com segurança

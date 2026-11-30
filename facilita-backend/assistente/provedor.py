@@ -4,7 +4,7 @@ Fica desacoplado do resto, atrás da interface `classifica`. Trocar o provedor
 (simulado → LLM real, no futuro) não exige mexer em ferramentas, orquestrador
 nem contratos.
 
-FASE 1: só o `ProvedorSimulado` existe — determinístico, local, SEM custo. Ele
+FASE 1: só o `ProvedorSimulado` existe (determinístico, local, SEM custo). Ele
 mapeia a pergunta a uma INTENÇÃO (e parâmetros) por palavras-chave. Não gera
 texto livre: devolve uma intenção estruturada que o orquestrador transforma em
 chamada de ferramenta.

@@ -2,7 +2,7 @@ import { List, Text } from '@chakra-ui/react'
 
 /**
  * Renderiza o markdown leve que o assistente devolve: parágrafos, listas com
- * "- " e trechos em **negrito**. É proposital que seja mínimo — o texto vem do
+ * "- " e trechos em **negrito**. É proposital que seja mínimo: o texto vem do
  * nosso próprio backend, não de conteúdo arbitrário, então não precisamos de um
  * parser completo de markdown (e evitamos a dependência).
  */

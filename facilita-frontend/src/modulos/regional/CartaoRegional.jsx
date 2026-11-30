@@ -20,6 +20,9 @@ function Posicao({ rotulo, dados, destaque }) {
       <Text textStyle="xs" color="fg">
         tiveram nota menor · média {f.nota(dados.media)} · {f.pessoas(dados.participantes)} pessoas
       </Text>
+      <Text mt="2" textStyle="xs" fontWeight="semibold" color="fg">
+        z {f.zscore(dados.zscore)} · {f.leituraZ(dados.zscore)}
+      </Text>
     </Box>
   )
 }
