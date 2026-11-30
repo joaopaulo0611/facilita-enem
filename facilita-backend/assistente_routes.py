@@ -6,7 +6,7 @@ Duas rotas:
   que a pessoa já calculou) e devolve a resposta do assistente.
 
 A lógica fica toda no pacote `assistente/`; aqui é só a casca HTTP. A pergunta é
-tratada como dado, e o resultado enviado pelo front é opcional — sem ele, as
+tratada como dado, e o resultado enviado pelo front é opcional; sem ele, as
 ferramentas que dependem das notas pedem para a pessoa calcular o radar antes.
 """
 from __future__ import annotations

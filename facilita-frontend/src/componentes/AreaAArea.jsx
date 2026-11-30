@@ -20,12 +20,13 @@ export default function AreaAArea({ resultado }) {
                 {f.diferenca(Math.round(a.diferenca)).replace(',0', '')} pts
               </Badge>
               <Text mt="1" textStyle="xs" color="fg">percentil {f.percentual(a.percentil)}</Text>
+              <Text textStyle="xs" color="fg.muted">z {f.zscore(a.zscore)} · {f.leituraZ(a.zscore)}</Text>
             </Box>
           )
         })}
       </SimpleGrid>
       <Text mt="5" textStyle="xs" color="fg.muted">
-        A média geral é a média simples das cinco provas, todas com o mesmo peso. O percentil diz quantos participantes, em cada 100, tiveram nota menor que a sua.
+        A média geral é a média simples das cinco provas, todas com o mesmo peso. O percentil diz quantos participantes, em cada 100, tiveram nota menor que a sua. O Z-Score (z) diz o quanto você está longe da média, medido pela variação normal das notas: 0 é a média, +1 é bem acima.
       </Text>
     </Cartao>
   )

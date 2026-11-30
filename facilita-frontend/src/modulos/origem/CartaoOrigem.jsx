@@ -19,6 +19,9 @@ function Posicao({ rotulo, dados, destaque }) {
       <Text textStyle="xs" color="fg">
         tiveram nota menor · média {f.nota(dados.media)} · {f.pessoas(dados.participantes)} pessoas
       </Text>
+      <Text mt="2" textStyle="xs" fontWeight="semibold" color="fg">
+        z {f.zscore(dados.zscore)} · {f.leituraZ(dados.zscore)}
+      </Text>
     </Box>
   )
 }
@@ -33,8 +36,8 @@ function frase(dados) {
     return `Entre quem declarou cor/raça ${cor} e estudou em escola ${escola}, sua posição é praticamente a mesma que no Brasil todo.`
   }
   return diferenca > 0
-    ? `Entre quem declarou cor/raça ${cor} e estudou em escola ${escola}, sua nota rende uma posição ${pontos} pontos percentuais melhor que no Brasil todo — a concorrência nesse grupo é menor.`
-    : `Entre quem declarou cor/raça ${cor} e estudou em escola ${escola}, sua posição fica ${pontos} pontos percentuais abaixo da nacional — a concorrência nesse grupo é mais forte.`
+    ? `Entre quem declarou cor/raça ${cor} e estudou em escola ${escola}, sua nota rende uma posição ${pontos} pontos percentuais melhor que no Brasil todo, porque a concorrência nesse grupo é menor.`
+    : `Entre quem declarou cor/raça ${cor} e estudou em escola ${escola}, sua posição fica ${pontos} pontos percentuais abaixo da nacional, porque a concorrência nesse grupo é mais forte.`
 }
 
 export default function CartaoOrigem({ modulo, perfil, resultado }) {

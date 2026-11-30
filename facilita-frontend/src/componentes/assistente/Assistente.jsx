@@ -67,7 +67,7 @@ function Mensagem({ papel, conteudo }) {
 
 /**
  * Assistente do Radar ENEM: botão flutuante que abre uma janela de conversa.
- * A interface não calcula nada — envia a pergunta (e o resultado já calculado,
+ * A interface não calcula nada: envia a pergunta (e o resultado já calculado,
  * se houver) ao backend e mostra a resposta. O histórico vive só nesta sessão.
  */
 export default function Assistente({ resultado, perfil }) {

@@ -1,7 +1,7 @@
 import { Card, Flex, SimpleGrid, Stat } from '@chakra-ui/react'
-import EmojiEventsOutlined from '@mui/icons-material/EmojiEventsOutlined'
 import GroupsOutlined from '@mui/icons-material/GroupsOutlined'
 import InsightsOutlined from '@mui/icons-material/InsightsOutlined'
+import StraightenOutlined from '@mui/icons-material/StraightenOutlined'
 import * as f from '../formato'
 import Icone from './Icone'
 
@@ -31,9 +31,24 @@ function Indicador({ icone, rotulo, valor, unidade, detalhe, destaque = false })
   )
 }
 
+/**
+ * Explica o Z-Score em pontos. A API não envia o desvio-padrão, mas ele sai de
+ * diferença ÷ Z-Score; perto da média essa divisão fica imprecisa, então a frase
+ * não cita a régua.
+ */
+function fraseZ(media) {
+  const z = media.zscore
+  const leitura = f.leituraZ(z)
+  const Leitura = leitura[0].toUpperCase() + leitura.slice(1)
+  if (Math.abs(z) < 0.3) return `${Leitura}: sua média está bem próxima da média dos participantes.`
+  const regua = Math.round(Math.abs(media.diferenca / z) / 5) * 5
+  const vezes = f.nota(Math.abs(z)).replace(',0', '')
+  const quanto = Math.abs(z) >= 1 ? `${vezes} ${Math.abs(z) >= 2 ? 'vezes' : 'vez'} essa distância` : `${vezes} dessa distância`
+  return `${Leitura}. As médias costumam variar cerca de ${regua} pontos em torno da média geral, e a sua está ${quanto} ${z > 0 ? 'acima' : 'abaixo'} dela.`
+}
+
 export default function Resumo({ resultado }) {
-  const { media_geral: media, areas } = resultado
-  const maior = areas.reduce((a, b) => (b.nota > a.nota ? b : a))
+  const { media_geral: media } = resultado
   const abaixo = Math.round(media.percentil)
   return (
     <SimpleGrid columns={{ base: 1, sm: 3 }} gap="4">
@@ -52,11 +67,10 @@ export default function Resumo({ resultado }) {
         detalhe={`${abaixo} em cada 100 participantes tiveram média menor que a sua`}
       />
       <Indicador
-        icone={EmojiEventsOutlined}
-        rotulo="Sua maior nota"
-        valor={f.nota(maior.nota)}
-        unidade="pts"
-        detalhe={`${maior.nome} é o seu destaque`}
+        icone={StraightenOutlined}
+        rotulo="Z-Score da média geral"
+        valor={f.zscore(media.zscore)}
+        detalhe={fraseZ(media)}
       />
     </SimpleGrid>
   )
