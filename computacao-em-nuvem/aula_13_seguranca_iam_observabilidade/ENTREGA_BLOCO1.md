@@ -1,23 +1,33 @@
 # Operação Blindagem & War Room — Entrega do Bloco 1 (Itens 1 a 7)
 
 **Projeto:** Radar ENEM — Computação em Nuvem (4ª fase CDIA)
+
 **Unidade Curricular:** Computação em Nuvem — Projeto Integrador Radar ENEM
+
 **Temas:** Segurança, IAM e Gestão de Segredos (Aula 13) + Monitoramento, Logs, Alertas e Custos (Aula 15)
+
 **Entregas vinculadas:** EaD 4 (Itens 1 a 4) + EaD 5 (Itens 5 a 7)
 
 **Grupo:** Matheus Silva da Cruz · Nicolas André Krause de Mello · João Paulo Araujo Cappeletti
+
 **Período da entrega (AVA):** aberto em 27/11/2026 · vencimento em 04/12/2026
-**Repositório:** https://github.com/Matheus-S-Cruz/python_docker_radar_enem
+
+**Repositórios no GitHub:**
+
+- Projeto oficial Facilita ENEM: https://github.com/joaopaulo0611/facilita-enem
+- Computação em Nuvem (Radar ENEM): https://github.com/Matheus-S-Cruz/python_docker_radar_enem
+
 **URL pública do Radar ENEM:**
+
 - Frontend: https://facilita-enem-eta.vercel.app/
 - Backend (API/docs): https://radar-enem-api.onrender.com/docs
 
 ---
 
-> **Como exportar este documento em PDF**
-> Abra o arquivo no VS Code / Codespace, use a pré-visualização de Markdown e
-> imprima como PDF (ou use uma extensão "Markdown PDF"). As imagens são lidas de
-> `war-room/evidencias/`, então mantenha o PDF gerado a partir desta pasta.
+> **Sobre este documento**
+> Este é o documento consolidado do Bloco 1 (Itens 1 a 7). A versão em PDF
+> (`ENTREGA_BLOCO1_Radar_ENEM.pdf`) é gerada a partir deste Markdown e das
+> evidências em `war-room/evidencias/`.
 
 ---
 

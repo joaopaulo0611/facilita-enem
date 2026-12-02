@@ -4,6 +4,7 @@
 **Bloco 1 do Checklist Unificado:** Itens 1 a 7 (EaD 4 e EaD 5)
 **Grupo:** Matheus Silva da Cruz, Nicolas André Krause de Mello e João Paulo Araujo Cappeletti
 **Período da entrega (AVA):** aberto em 27/11/2026 · vencimento em 04/12/2026
+**Repositórios:** projeto oficial https://github.com/joaopaulo0611/facilita-enem · Computação em Nuvem https://github.com/Matheus-S-Cruz/python_docker_radar_enem
 **URL pública:** frontend https://facilita-enem-eta.vercel.app/ · backend https://radar-enem-api.onrender.com/docs
 
 > Todos os desafios foram executados no Codespace (Docker) e os resultados reais estão
